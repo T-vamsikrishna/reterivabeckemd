@@ -20,17 +20,22 @@ const allowedOrigins = [
     'http://localhost:5173',
     'http://127.0.0.1:5173',
 
-    // Replace with your actual deployed frontend URL
+    // Add your actual deployed frontend URL here
     'https://your-frontend-domain.vercel.app'
 ];
 
 const corsOptions = {
     origin: function (origin, callback) {
-        // Allow requests without an Origin header
-        // and requests from approved frontend domains.
-        if (!origin || allowedOrigins.includes(origin)) {
+        // Allow requests without an origin
+        if (!origin) {
             return callback(null, true);
         }
+
+        if (allowedOrigins.includes(origin)) {
+            return callback(null, true);
+        }
+
+        console.error('Blocked CORS origin:', origin);
 
         return callback(
             new Error(`CORS blocked for origin: ${origin}`)
@@ -54,7 +59,7 @@ const corsOptions = {
     optionsSuccessStatus: 204
 };
 
-// CORS must be registered before routes
+// CORS MUST come before all API routes
 app.use(cors(corsOptions));
 
 // =====================================
@@ -64,7 +69,10 @@ app.use(cors(corsOptions));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// Static uploads
+// =====================================
+// STATIC UPLOADS
+// =====================================
+
 app.use(
     '/uploads',
     express.static(uploadDirectory, {
@@ -128,7 +136,8 @@ const startServer = async () => {
 
         app.listen(PORT, () => {
             console.log(`Retrievia server running on port ${PORT}`);
-            console.log('CORS enabled for approved frontend origins');
+            console.log('CORS middleware initialized');
+            console.log('Allowed origins:', allowedOrigins);
         });
 
     } catch (error) {
