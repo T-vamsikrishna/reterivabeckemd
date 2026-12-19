@@ -16,10 +16,15 @@ const app = express();
 // CORS CONFIGURATION
 // =====================================
 
-const allowedOrigins = [
+const localOrigins = [
     'http://localhost:5173',
     'http://127.0.0.1:5173'
 ];
+const deployedOrigins = (process.env.FRONTEND_ORIGINS || '')
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean);
+const allowedOrigins = [...new Set([...localOrigins, ...deployedOrigins])];
 
 const corsOptions = {
     origin: function (origin, callback) {
