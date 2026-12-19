@@ -18,10 +18,7 @@ const app = express();
 
 const allowedOrigins = [
     'http://localhost:5173',
-    'http://127.0.0.1:5173',
-
-    // Add your actual deployed frontend URL here
-    'https://your-frontend-domain.vercel.app'
+    'http://127.0.0.1:5173'
 ];
 
 const corsOptions = {
